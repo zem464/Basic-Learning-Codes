@@ -2,29 +2,37 @@
 # it using the following character substitute:
 # 'a' = *, 'e' = &, 'i' = # , 'o' = + 'u' = !
 
-# Get an input from the user
-text_input = input("Input a plaintext: ")
-text_output = ""
+def encrypt_text(plain_text):
+    # A dictionary makes character replacement much cleaner and faster
+    cipher_map = {
+        'a': '*',
+        'e': '&',
+        'i': '#',
+        'o': '+',
+        'u': '!'
+    }
+    
+    try:
+        # Replace matching lowercase letters, otherwise keep the original character
+        return "".join(cipher_map.get(char.lower(), char) for char in plain_text)
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return None
 
-# Check if the input has the variables and change it into corresponding symbols
-for i in range(len(text_input)):
+# Continuous loop for user input
+while True:
+    text_input = input("Input a plaintext (or type 'exit' to quit): ")
+    
+    # 1. Check if the user wants to stop the loop
+    if text_input.strip().lower() == 'exit':
+        print("Exiting program.")
+        break
+        s
+    # 2. Check if the input is empty
+    if not text_input.strip():
+        print("Input cannot be empty. Please enter a valid plaintext.\n")
+        continue  # Skips the rest of the loop and asks for input again
 
-    if text_input[i].lower() == 'a':    # If there is 'a', change to '*'
-        text_output += '*'
-
-    elif text_input[i].lower() == 'e':  # If there is 'e', change to '&'
-        text_output += '&'
-
-    elif text_input[i].lower() == 'i':  # If there is 'i', change to '#'
-        text_output += '#'
-
-    elif text_input[i].lower() == 'o':  # If there is 'o', change to '+'
-        text_output += '+'
-
-    elif text_input[i].lower() == 'u':  # If there is 'u', change to '!'
-        text_output += '!'
-    else:
-        text_output += text_input[i]
-        
-# Print the encrypted input
-print(text_output)
+    # 3. Encrypt and display the result, then the loop automatically repeats
+    text_output = encrypt_text(text_input)
+    print(f"Encrypted text: {text_output}\n")
