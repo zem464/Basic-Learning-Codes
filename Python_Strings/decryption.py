@@ -2,29 +2,37 @@
 # decrypt it using the following character substitute:
 # 'a' = *, 'e' = & , 'i' = # , 'o' = + 'u' = !
 
-# Get an encrypted input from the user
-encrypted_input = input("Input the encrypted text: ").lower()
-decrypted_output = ""
+def decrypt_text(encrypted_text):
+    # Map each symbol back to its original vowel
+    decipher_map = {
+        '*': 'a',
+        '&': 'e',
+        '#': 'i',
+        '+': 'o',
+        '!': 'u'
+    }
+    
+    try:
+        # Swap matching symbols for vowels, leaving all other characters intact
+        return "".join(decipher_map.get(char, char) for char in encrypted_text)
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return None
 
-# Check for the corresponding symbol to substitute
-for i in range(len(encrypted_input)):
+# Continuous loop for user input
+while True:
+    encrypted_input = input("Input the encrypted text (or type 'exit' to quit): ")
+    
+    # 1. Check if the user wants to stop the loop
+    if encrypted_input.strip().lower() == 'exit':
+        print("Exiting program.")
+        break
+        
+    # 2. Check if the input is empty
+    if not encrypted_input.strip():
+        print("Input cannot be empty. Please enter valid encrypted text.\n")
+        continue
 
-    if encrypted_input[i] == '*':   # If there is '*', change to 'a'
-        decrypted_output += 'a'
-
-    elif encrypted_input[i] == '&': # If there is '&', change to 'e'
-        decrypted_output += 'e'
-
-    elif encrypted_input[i] == '#': # If there is '#', change to 'i'
-        decrypted_output += 'i'
-
-    elif encrypted_input[i] == '+': # If there is '+', change to 'o'
-        decrypted_output += 'o'
-
-    elif encrypted_input[i] == '!': # If there is '!', change to 'u'
-        decrypted_output += 'u'
-    else:
-        decrypted_output += encrypted_input[i]
-
-# Print the decrypted input
-print(decrypted_output)
+    # 3. Decrypt and display the result, then repeat
+    decrypted_output = decrypt_text(encrypted_input)
+    print(f"Decrypted text: {decrypted_output}\n")
